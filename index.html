@@ -8,239 +8,163 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* ---------- Light (default) ---------- */
   :root {
-    /* Base */
-    --ink:        #0E1620;   /* primary text */
-    --ink-soft:   #3A4756;   /* secondary text */
-    --ink-faint:  #6B7888;   /* captions, labels */
-    --paper:      #F5F7FA;   /* page background */
-    --card:       #FFFFFF;   /* surfaces */
-    --line:       #DCE2EA;   /* hairlines */
-    --primary:    #1E5F8C;   /* steel blue — links, structure */
-
-    /* Trust-zone system (untrusted -> restricted). This is the signature. */
-    --z-untrust:  #C2463A;   /* internet / untrusted  */
-    --z-dmz:      #C77F1A;   /* DMZ                    */
-    --z-internal: #1E5F8C;   /* internal corporate     */
-    --z-restrict: #2E7D5B;   /* restricted server zone */
-    --z-mgmt:     #5B4B8A;   /* management             */
-
-    --tint-untrust:  #FBEFEE;
-    --tint-dmz:      #FBF3E6;
-    --tint-internal: #ECF2F7;
-    --tint-restrict: #EAF4EF;
-    --tint-mgmt:     #F0EDF6;
-
-    --maxw: 920px;
+    --bg:#F7F9FC; --card:#FFFFFF; --card-2:#F1F4F9; --line:#DCE3EC; --line-soft:#E6EBF2;
+    --text:#111824; --text-2:#48576A; --text-3:#7C8A9C; --primary:#1E6FA8;
+    --glow1: rgba(30,111,168,0.08); --glow2: rgba(30,139,94,0.05);
+    --hero-h: #0C1420;
+    --z-untrust:#C53B2E; --z-dmz:#B07515; --z-internal:#1E6FA8; --z-restrict:#1E8B5E; --z-mgmt:#6A58B0;
+    --t-untrust:#FBEEEC; --t-dmz:#FAF3E4; --t-internal:#ECF3F8; --t-restrict:#E8F5EE; --t-mgmt:#F0ECF8;
+    --dg-bg:#FBFCFE; --dg-chip:#FFFFFF; --dg-chip-bd:#E1E8F0; --dg-text:#111824; --dg-text2:#48576A;
+    --dg-rule:#7C8A9C; --dg-divbg:#EFF3F8; --dg-divbd:#DCE3EC; --dg-fw:#1E6FA8;
+  }
+  /* ---------- Dark ---------- */
+  :root[data-theme="dark"] {
+    --bg:#0B0F17; --card:#131A26; --card-2:#10161F; --line:#222C3B; --line-soft:#1A2230;
+    --text:#E6EDF5; --text-2:#9BA8BC; --text-3:#5E6E85; --primary:#6FB8E5;
+    --glow1: rgba(111,184,229,0.10); --glow2: rgba(95,211,160,0.06);
+    --hero-h:#F4F8FC;
+    --z-untrust:#FF7A6E; --z-dmz:#F3B45F; --z-internal:#6FB8E5; --z-restrict:#5FD3A0; --z-mgmt:#B29CEC;
+    --t-untrust:#1A1210; --t-dmz:#1A1710; --t-internal:#0F151E; --t-restrict:#0E1A14; --t-mgmt:#15121E;
+    --dg-bg:#0A0E16; --dg-chip:#11161F; --dg-chip-bd:#22303F; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
+    --dg-rule:#5E6E85; --dg-divbg:#141C28; --dg-divbd:#243247; --dg-fw:#7FD4F2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0B0F17; --card:#131A26; --card-2:#10161F; --line:#222C3B; --line-soft:#1A2230;
+      --text:#E6EDF5; --text-2:#9BA8BC; --text-3:#5E6E85; --primary:#6FB8E5;
+      --glow1: rgba(111,184,229,0.10); --glow2: rgba(95,211,160,0.06);
+      --hero-h:#F4F8FC;
+      --z-untrust:#FF7A6E; --z-dmz:#F3B45F; --z-internal:#6FB8E5; --z-restrict:#5FD3A0; --z-mgmt:#B29CEC;
+      --t-untrust:#1A1210; --t-dmz:#1A1710; --t-internal:#0F151E; --t-restrict:#0E1A14; --t-mgmt:#15121E;
+      --dg-bg:#0A0E16; --dg-chip:#11161F; --dg-chip-bd:#22303F; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
+      --dg-rule:#5E6E85; --dg-divbg:#141C28; --dg-divbd:#243247; --dg-fw:#7FD4F2;
+    }
   }
 
   * { box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
-
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Inter', system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; transition: background .25s ease, color .25s ease;
   }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
 
-  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .theme-toggle {
+    position: fixed; top: 18px; right: 18px; z-index: 20;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 8px 14px;
+    border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+    color: var(--text-2); cursor: pointer; transition: all .2s ease;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--text-3); }
 
-  /* ---------- Hero ---------- */
   .hero {
-    padding: 96px 0 72px;
-    border-bottom: 1px solid var(--line);
+    position: relative; padding: 108px 0 76px; border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(900px 400px at 80% -10%, var(--glow1), transparent 70%),
+      radial-gradient(700px 360px at 0% 10%, var(--glow2), transparent 70%);
+    overflow: hidden;
   }
   .eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 20px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--primary); margin: 0 0 22px;
   }
   .hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: clamp(34px, 6vw, 56px);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 0 0 24px;
-    max-width: 16ch;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: clamp(36px, 6.2vw, 60px); line-height: 1.03; letter-spacing: -0.025em;
+    margin: 0 0 24px; max-width: 15ch; color: var(--hero-h);
   }
-  .hero .lede {
-    font-size: clamp(18px, 2.4vw, 21px);
-    color: var(--ink-soft);
-    max-width: 56ch;
-    margin: 0 0 36px;
-  }
-  .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--ink-faint);
-  }
-  .meta-row b { color: var(--ink); font-weight: 500; display: block; margin-top: 4px; font-size: 15px; }
+  .hero .lede { font-size: clamp(18px, 2.3vw, 21px); color: var(--text-2); max-width: 58ch; margin: 0 0 40px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--text-3); text-transform: uppercase; }
+  .meta-row b { color: var(--text); font-weight: 500; display: block; margin-top: 6px; font-size: 15px; letter-spacing: 0; text-transform: none; }
 
-  /* ---------- Skill tags ---------- */
-  .tags { margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags { margin: 44px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    padding: 6px 12px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--card);
-    color: var(--ink-soft);
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px; padding: 6px 13px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text-2);
   }
 
-  /* ---------- Sections ---------- */
-  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
-  .sec-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--primary);
-    letter-spacing: 0.05em;
-    margin: 0 0 10px;
-  }
-  h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: clamp(26px, 4vw, 34px);
-    letter-spacing: -0.01em;
-    margin: 0 0 28px;
-  }
-  h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 20px;
-    margin: 32px 0 12px;
-  }
-  p { margin: 0 0 18px; max-width: 64ch; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  .sec-num { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--primary); letter-spacing: 0.08em; margin: 0 0 12px; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.015em; margin: 0 0 28px; color: var(--hero-h); }
+  h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px; margin: 34px 0 10px; color: var(--text); }
+  p { margin: 0 0 18px; max-width: 66ch; color: var(--text-2); }
+  p strong { color: var(--text); font-weight: 600; }
 
-  /* ---------- Placeholder (YOUR content goes here) ---------- */
-  .ph {
-    border: 1.5px dashed #B9C2CE;
-    border-radius: 10px;
-    background: #FBFCFD;
-    padding: 22px 24px;
-    margin: 0 0 22px;
-    color: var(--ink-faint);
-    font-size: 15.5px;
-  }
-  .ph::before {
-    content: "✎ YOUR WORDS";
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--primary);
-    margin-bottom: 8px;
-  }
-  .ph em { color: var(--ink-soft); font-style: italic; }
+  .layers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 10px; }
+  .layer { background: var(--card); border: 1px solid var(--line-soft); border-radius: 12px; padding: 22px 24px; }
+  .layer h3 { margin: 0 0 8px; font-size: 17px; }
+  .layer p { font-size: 14.5px; margin: 0; max-width: none; }
+  .layer .ix { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--primary); display: block; margin-bottom: 10px; }
 
-  /* ---------- Visual slot (design later) ---------- */
-  .slot {
-    border: 1.5px dashed #B9C2CE;
-    border-radius: 10px;
-    background:
-      repeating-linear-gradient(45deg, #F7F9FB, #F7F9FB 14px, #F2F5F8 14px, #F2F5F8 28px);
-    min-height: 320px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--ink-faint);
-    padding: 32px;
-    margin: 8px 0 12px;
-  }
-  .slot .icon { font-size: 30px; margin-bottom: 12px; opacity: 0.5; }
-  .slot .label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    letter-spacing: 0.06em;
-    color: var(--primary);
-    margin-bottom: 6px;
-  }
-  .slot .hint { font-size: 14px; max-width: 46ch; }
+  .decision { border-left: 2px solid var(--line); padding: 2px 0 2px 22px; margin: 0 0 26px; }
+  .decision h3 { margin: 0 0 6px; }
+  .decision p { margin: 0; }
+  .decision.d1 { border-color: var(--z-restrict); }
+  .decision.d2 { border-color: var(--z-internal); }
+  .decision.d3 { border-color: var(--z-dmz); }
 
-  /* ---------- Trust-zone legend (the signature element) ---------- */
-  .zones { display: grid; gap: 0; margin: 8px 0 28px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-  .zone {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    align-items: center;
-    padding: 16px 20px;
-    border-left: 5px solid var(--zc, var(--line));
-    background: var(--zt, var(--card));
-  }
+  .zones { display: grid; gap: 0; margin: 8px 0 30px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .zone { display: grid; grid-template-columns: 160px 1fr; align-items: center; padding: 16px 20px; border-left: 4px solid var(--zc, var(--line)); background: var(--zt, var(--card)); }
   .zone + .zone { border-top: 1px solid var(--line); }
-  .zone .zname {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .zone .zdesc { font-size: 14.5px; color: var(--ink-soft); }
-  .z1 { --zc: var(--z-untrust);  --zt: var(--tint-untrust); }
-  .z2 { --zc: var(--z-dmz);      --zt: var(--tint-dmz); }
-  .z3 { --zc: var(--z-internal); --zt: var(--tint-internal); }
-  .z4 { --zc: var(--z-restrict); --zt: var(--tint-restrict); }
-  .z5 { --zc: var(--z-mgmt);     --zt: var(--tint-mgmt); }
+  .zone .zname { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--zc); letter-spacing: 0.03em; }
+  .zone .zdesc { font-size: 14.5px; color: var(--text-2); }
+  .z1 { --zc: var(--z-untrust);  --zt: var(--t-untrust); }
+  .z2 { --zc: var(--z-dmz);      --zt: var(--t-dmz); }
+  .z3 { --zc: var(--z-internal); --zt: var(--t-internal); }
+  .z4 { --zc: var(--z-restrict); --zt: var(--t-restrict); }
+  .z5 { --zc: var(--z-mgmt);     --zt: var(--t-mgmt); }
 
-  /* ---------- Footer ---------- */
-  .note {
-    font-size: 14px;
-    color: var(--ink-faint);
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 18px 22px;
-    margin-top: 8px;
-  }
-  footer { padding: 48px 0 72px; }
+  .diagram-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--dg-bg); }
+  .diagram-wrap svg { display: block; width: 100%; height: auto; }
+  .d-zn { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: .03em; }
+  .d-ds { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text2); }
+  .d-ct { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text); }
+  .d-fw { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; fill: var(--dg-fw); }
+  .d-rl { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: var(--dg-rule); }
+  .d-sd { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text2); }
+  .d-sl { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; }
+  .cap { color: var(--text-3); font-size: 14px; margin-top: 14px; }
+
+  .skills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .skills li { color: var(--text-2); font-size: 15px; padding-left: 20px; position: relative; }
+  .skills li::before { content: "▸"; color: var(--primary); position: absolute; left: 0; }
+
+  footer { padding: 52px 0 80px; }
   footer a { color: var(--primary); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
+  .byline { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-3); }
 
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 
-  @media (max-width: 600px) {
+  @media (max-width: 680px) {
+    .layers { grid-template-columns: 1fr; }
+    .skills { grid-template-columns: 1fr; }
     .zone { grid-template-columns: 1fr; gap: 4px; }
-    .hero { padding: 64px 0 48px; }
+    .hero { padding: 84px 0 52px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body { transition: none; } }
 </style>
 </head>
 <body>
 
-<!-- ============ HERO ============ -->
+<button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">Dark mode</button>
+
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Network Security · Case Study</p>
-    <h1>Containing a breach by design, not by luck.</h1>
-    <!-- ↑ This headline is a starting suggestion — rewrite it in your own voice if you like.
-         A results/insight-driven headline works best. -->
+    <h1>Containing a breach with network segmentation.</h1>
     <p class="lede">
-      <!-- One or two sentences: what this case study is, in plain language.
-           Adapt from your A1 introduction — your words. -->
-      A reference architecture analysing how a flat-network breach at a fictional
-      telecommunications company could have been prevented, and the segmented,
-      defence-in-depth design that contains it.
+      How a flat-network breach at SomeTelco could have been prevented, and the segmented
+      design that would have kept it from spreading.
     </p>
-
     <div class="meta-row">
       <div>Scenario<b>SomeTelco Pty Ltd (fictional)</b></div>
       <div>Focus<b>Enterprise network security</b></div>
       <div>Discipline<b>Blue team / architecture</b></div>
     </div>
-
     <div class="tags">
       <span class="tag">Network segmentation</span>
       <span class="tag">Defence in depth</span>
@@ -249,116 +173,213 @@
       <span class="tag">Firewalls / IDS / IPS</span>
       <span class="tag">Encryption</span>
       <span class="tag">VPN</span>
-      <!-- Add or trim tags so they match what you actually demonstrate. -->
     </div>
   </div>
 </header>
 
 <main>
 
-<!-- ============ 01 · CHALLENGE ============ -->
 <section id="challenge">
   <div class="wrap">
-    <p class="sec-num">01 — The Challenge</p>
+    <p class="sec-num">01 / The challenge</p>
     <h2>A flat network with implicit trust</h2>
-    <div class="ph">
-      SomeTelco Pty Ltd, a new communications company, suffered a security incident in which an unauthorised party accessed sensitive data on its servers and demanded a ransom. 
-The IT department traced the cause to inadequate network security. This case study makes recommendations across four areas: the network protocols and devices SomeTelco would use and their security role. The principles and tools, including firewalls, intrusion detection systems and encryption, that protect the network. The importance of identity and access management, and a plan to implement it. Finally, secure network architecture using segmentation and VPNs.
-    </div>
+    <p>
+      SomeTelco Pty Ltd, a new communications company, had an unauthorised party reach sensitive data
+      on its servers and demand a ransom. The IT department traced it to weak network security. The
+      real problem was a <strong>flat network</strong>. Once the attacker was inside, nothing stopped
+      them reaching the servers, so one way in gave them the lot.
+    </p>
   </div>
 </section>
 
-<!-- ============ 02 · APPROACH ============ -->
 <section id="approach">
   <div class="wrap">
-    <p class="sec-num">02 — The Approach</p>
+    <p class="sec-num">02 / The approach</p>
     <h2>Four layers of analysis</h2>
-    <div class="ph">
-      A short framing paragraph in your words: the four areas you analysed and why,
-      together, they form a defence-in-depth posture. Adapt from your A1 introduction.
-    </div>
-
-    <h3>Protocols &amp; devices</h3>
-    <div class="ph"><em>Your summary of Part 1</em> — the security role of routers, switches,
-      firewalls, and the move to secure protocols (TLS, HTTPS, SSH, DNSSEC/DoH). Keep it tight.
-    </div>
-
-    <h3>Principles &amp; tools</h3>
-    <div class="ph"><em>Your summary of Part 2</em> — defence in depth, least privilege,
-      segmentation; firewalls, IDS/IPS, encryption, SIEM, EDR.
-    </div>
-
-    <h3>Identity &amp; access management</h3>
-    <div class="ph"><em>Your summary of Part 3</em> — why identity is the new perimeter,
-      and your phased implementation plan (MFA → RBAC → SSO → PAM → access reviews).
-    </div>
-
-    <h3>Secure architecture</h3>
-    <div class="ph"><em>Your summary of Part 4</em> — segmented zones, firewall boundaries,
-      VLANs, VPN + MFA for remote access.
+    <p>The fix spans four layers, so no single failure exposes the whole system again.</p>
+    <div class="layers">
+      <div class="layer">
+        <span class="ix">01 / Protocols &amp; devices</span>
+        <p>Routers filter between zones with ACLs. Switches carry VLANs. Perimeter and internal
+          firewalls run deny-by-default. Old plaintext protocols are swapped for encrypted ones: TLS
+          and HTTPS, SSH in place of Telnet, and DNSSEC with DNS over HTTPS.</p>
+      </div>
+      <div class="layer">
+        <span class="ix">02 / Principles &amp; tools</span>
+        <p>Defence in depth, least privilege and segmentation shape the design. Firewalls sit at every
+          boundary. IDS and IPS flag and block odd traffic. Encryption protects data in transit and at
+          rest, and a SIEM pulls logs from every zone, with EDR on the endpoints.</p>
+      </div>
+      <div class="layer">
+        <span class="ix">03 / Identity &amp; access</span>
+        <p>The breach was really an access-control failure, so identity is the perimeter now. The plan
+          is phased: one directory (Entra ID), then MFA starting with admins, RBAC for least privilege,
+          SSO, PAM for privileged accounts, and regular access reviews.</p>
+      </div>
+      <div class="layer">
+        <span class="ix">04 / Secure architecture</span>
+        <p>The flat network becomes trust zones, from the internet through to the restricted servers,
+          each split off by a deny-by-default firewall. VLANs separate traffic inside the office, and
+          remote staff come in over SSL and IPSec VPNs with MFA.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 03 · KEY DECISIONS ============ -->
 <section id="decisions">
   <div class="wrap">
-    <p class="sec-num">03 — Key Design Decisions</p>
-    <h2>The reasoning that matters</h2>
-    <p style="color:var(--ink-soft)">
-      This is the section a hiring manager or client reads most closely — it shows you can
-      think, not just list. Replace each placeholder with your own reasoning.
-    </p>
-    <div class="ph"><em>Decision 1</em> — e.g. why segmentation contains the blast radius.
-      Your reasoning.</div>
-    <div class="ph"><em>Decision 2</em> — e.g. why MFA was the single highest-impact control.
-      Your reasoning.</div>
-    <div class="ph"><em>Decision 3</em> — your call. Pick the decision you can defend best.</div>
+    <p class="sec-num">03 / Key decisions</p>
+    <h2>Three decisions that shaped the design</h2>
+    <div class="decision d1">
+      <h3>Segment the network to contain the damage</h3>
+      <p>On the flat network, one compromised machine reached everything. Splitting it into trust zones
+        keeps a breach in the zone it starts in. If a staff PC is taken, the attacker still cannot
+        reach customer data without getting through another firewall.</p>
+    </div>
+    <div class="decision d2">
+      <h3>MFA first, because it does the most</h3>
+      <p>Of all the identity controls, MFA would have done the most to stop this breach, and it is
+        quick to roll out. It goes on admin accounts first. It is also one of the ASD Essential Eight
+        controls.</p>
+    </div>
+    <div class="decision d3">
+      <h3>Deny by default at every boundary</h3>
+      <p>Each firewall allows only the traffic you name and blocks the rest. The internet reaches only
+        the web server, over HTTPS. The internal network reaches the database only through the app
+        that is meant to. That is what stops an attacker moving sideways between zones.</p>
+    </div>
   </div>
 </section>
 
-<!-- ============ 04 · ARCHITECTURE ============ -->
 <section id="architecture">
   <div class="wrap">
-    <p class="sec-num">04 — Architecture</p>
+    <p class="sec-num">04 / The architecture</p>
     <h2>Segmented, layered, deny-by-default</h2>
-
-    <!-- The trust-zone legend renders now (it's structure, not a graphic).
-         The full topology diagram drops into the slot below when you build it. -->
     <div class="zones" aria-label="Network trust zones from untrusted to restricted">
-      <div class="zone z1"><span class="zname">INTERNET</span><span class="zdesc">Untrusted — all inbound traffic treated as suspicious.</span></div>
-      <div class="zone z2"><span class="zname">DMZ</span><span class="zdesc">Public-facing services only. A compromise is contained here.</span></div>
-      <div class="zone z3"><span class="zname">INTERNAL</span><span class="zdesc">Staff PCs and apps. Can reach out; external cannot initiate in.</span></div>
-      <div class="zone z4"><span class="zname">RESTRICTED</span><span class="zdesc">File servers, databases, customer records. The targeted zone — isolated.</span></div>
-      <div class="zone z5"><span class="zname">MANAGEMENT</span><span class="zdesc">Device administration only. Fully isolated from user traffic.</span></div>
+      <div class="zone z1"><span class="zname">INTERNET</span><span class="zdesc">Untrusted. All inbound traffic treated as suspicious.</span></div>
+      <div class="zone z2"><span class="zname">DMZ</span><span class="zdesc">Public-facing services only. A compromise stays contained here.</span></div>
+      <div class="zone z3"><span class="zname">INTERNAL</span><span class="zdesc">Staff PCs and apps. Can reach out; outside traffic cannot reach in.</span></div>
+      <div class="zone z4"><span class="zname">RESTRICTED</span><span class="zdesc">File servers, databases, customer records. The targeted zone, kept isolated.</span></div>
+      <div class="zone z5"><span class="zname">MANAGEMENT</span><span class="zdesc">Device administration only. Kept apart from user traffic.</span></div>
     </div>
 
-    <img src="topology.svg" alt="SomeTelco segmented network topology — Internet, DMZ, internal with VLANs, restricted server zone, management zone, and VPN remote access" style="width:100%; border:1px solid var(--line); border-radius:10px; background:#F5F7FA;">
-    <p style="color:var(--ink-faint); font-size:14px; margin-top:14px;">
-      Each boundary runs deny-by-default; only explicitly permitted traffic passes between zones.
-    </p>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 900 724" role="img" aria-label="SomeTelco segmented network: internet, DMZ, internal with VLANs, restricted servers, with management and remote access, separated by deny-by-default firewalls">
+        <defs>
+          <marker id="af" markerWidth="8" markerHeight="8" refX="5.5" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#7A8699"/>
+          </marker>
+        </defs>
+
+        <!-- INTERNET -->
+        <rect x="36" y="32" width="828" height="56" rx="11" fill="var(--t-untrust)" stroke="var(--z-untrust)" stroke-width="1.5"/>
+        <rect x="36" y="32" width="5" height="56" rx="2.5" fill="var(--z-untrust)"/>
+        <text x="60" y="65" class="d-zn" fill="var(--z-untrust)">INTERNET</text>
+        <text x="186" y="65" class="d-ds">Untrusted. All inbound traffic treated as suspicious.</text>
+
+        <line x1="450" y1="88" x2="450" y2="93" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <rect x="170" y="94" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
+        <text x="450" y="113" text-anchor="middle"><tspan class="d-fw">PERIMETER FIREWALL</tspan><tspan class="d-rl">   ·   deny by default, permit HTTPS to web server</tspan></text>
+        <line x1="450" y1="124" x2="450" y2="129" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+
+        <!-- DMZ -->
+        <rect x="36" y="130" width="828" height="92" rx="11" fill="var(--t-dmz)" stroke="var(--z-dmz)" stroke-width="1.5"/>
+        <rect x="36" y="130" width="5" height="92" rx="2.5" fill="var(--z-dmz)"/>
+        <text x="60" y="158" class="d-zn" fill="var(--z-dmz)">DMZ</text>
+        <text x="110" y="158" class="d-ds">Public-facing services only. A compromise stays contained here.</text>
+        <rect x="60" y="178" width="150" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="135" y="198" text-anchor="middle" class="d-ct">Web server</text>
+        <rect x="224" y="178" width="170" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="309" y="198" text-anchor="middle" class="d-ct">Email gateway</text>
+        <rect x="410" y="178" width="120" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="470" y="198" text-anchor="middle" class="d-ct">DNS</text>
+
+        <line x1="450" y1="222" x2="450" y2="227" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <rect x="170" y="228" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
+        <text x="450" y="247" text-anchor="middle"><tspan class="d-fw">INTERNAL FIREWALL</tspan><tspan class="d-rl">   ·   deny all but specific application traffic</tspan></text>
+        <line x1="450" y1="258" x2="450" y2="263" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+
+        <!-- INTERNAL -->
+        <rect x="36" y="264" width="828" height="96" rx="11" fill="var(--t-internal)" stroke="var(--z-internal)" stroke-width="1.5"/>
+        <rect x="36" y="264" width="5" height="96" rx="2.5" fill="var(--z-internal)"/>
+        <text x="60" y="292" class="d-zn" fill="var(--z-internal)">INTERNAL CORPORATE</text>
+        <text x="258" y="292" class="d-ds">Reaches out, not in. VLANs routed through the firewall.</text>
+        <rect x="60" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="152" y="333" text-anchor="middle" class="d-ct">VLAN: Staff PCs</text>
+        <rect x="260" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="352" y="333" text-anchor="middle" class="d-ct">VLAN: VoIP</text>
+        <rect x="460" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="552" y="333" text-anchor="middle" class="d-ct">VLAN: HR</text>
+        <rect x="660" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="752" y="333" text-anchor="middle" class="d-ct">VLAN: Customer</text>
+
+        <line x1="450" y1="360" x2="450" y2="365" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <rect x="170" y="366" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
+        <text x="450" y="385" text-anchor="middle"><tspan class="d-fw">SERVER-ZONE FIREWALL</tspan><tspan class="d-rl">   ·   only the authenticated app reaches its database</tspan></text>
+        <line x1="450" y1="396" x2="450" y2="401" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+
+        <!-- RESTRICTED -->
+        <rect x="36" y="402" width="828" height="92" rx="11" fill="var(--t-restrict)" stroke="var(--z-restrict)" stroke-width="1.5"/>
+        <rect x="36" y="402" width="5" height="92" rx="2.5" fill="var(--z-restrict)"/>
+        <text x="60" y="430" class="d-zn" fill="var(--z-restrict)">RESTRICTED SERVER ZONE</text>
+        <text x="300" y="430" class="d-ds">The targeted zone, kept isolated.</text>
+        <rect x="60" y="450" width="180" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="150" y="470" text-anchor="middle" class="d-ct">File servers</text>
+        <rect x="258" y="450" width="160" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="338" y="470" text-anchor="middle" class="d-ct">Databases</text>
+        <rect x="436" y="450" width="220" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="546" y="470" text-anchor="middle" class="d-ct">Customer records</text>
+
+        <!-- supporting zones -->
+        <rect x="36" y="520" width="400" height="84" rx="11" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="56" y="548" class="d-sl" fill="var(--z-internal)">REMOTE ACCESS</text>
+        <text x="56" y="570" class="d-sd">SSL VPN for remote workers, IPSec</text>
+        <text x="56" y="586" class="d-sd">between branch and HQ. VPN + MFA.</text>
+
+        <rect x="464" y="520" width="400" height="84" rx="11" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
+        <text x="484" y="548" class="d-sl" fill="var(--z-mgmt)">MANAGEMENT</text>
+        <text x="484" y="570" class="d-sd">Admin for firewalls, switches and</text>
+        <text x="484" y="586" class="d-sd">routers. Fully isolated from users.</text>
+
+        <!-- caption -->
+        <text x="450" y="640" text-anchor="middle" class="d-sd">Every boundary runs deny-by-default. Only permitted traffic passes between zones.</text>
+
+        <!-- legend -->
+        <text x="36" y="690" class="d-sl" fill="var(--dg-text)">TRUST LEVEL</text>
+        <rect x="150" y="679" width="14" height="14" rx="3" fill="var(--t-untrust)" stroke="var(--z-untrust)"/>
+        <text x="172" y="691" class="d-sd">Untrusted</text>
+        <rect x="262" y="679" width="14" height="14" rx="3" fill="var(--t-dmz)" stroke="var(--z-dmz)"/>
+        <text x="284" y="691" class="d-sd">DMZ</text>
+        <rect x="342" y="679" width="14" height="14" rx="3" fill="var(--t-internal)" stroke="var(--z-internal)"/>
+        <text x="364" y="691" class="d-sd">Internal</text>
+        <rect x="454" y="679" width="14" height="14" rx="3" fill="var(--t-restrict)" stroke="var(--z-restrict)"/>
+        <text x="476" y="691" class="d-sd">Restricted</text>
+        <rect x="582" y="679" width="14" height="14" rx="3" fill="var(--t-mgmt)" stroke="var(--z-mgmt)"/>
+        <text x="604" y="691" class="d-sd">Management</text>
+      </svg>
+    </div>
+    <p class="cap">Every boundary runs deny-by-default. Only the traffic you permit passes between zones.</p>
   </div>
 </section>
 
-<!-- ============ 05 · OUTCOME ============ -->
 <section id="outcome">
   <div class="wrap">
-    <p class="sec-num">05 — Why This Design Is Better</p>
+    <p class="sec-num">05 / Why this design is better</p>
     <h2>From implicit trust to verified access</h2>
-    <div class="ph">
-      Your closing argument, adapted from your A1 conclusion: how the segmented design
-      reduces attack surface, blocks lateral movement, secures remote access, and adds
-      visibility — replacing the single point of failure that enabled the breach.
-    </div>
-
+    <p>
+      The original flat network trusted everything inside it. The segmented design replaces that with
+      checked, least-privilege access between zones. A breach now stays in one zone instead of reaching
+      everything. Firewall rules stop sideways movement, VPN and MFA cover remote access, and every
+      boundary sends its logs to the SIEM. That is the zero-trust direction most companies are heading.
+    </p>
     <h3>Skills demonstrated</h3>
-    <ul style="color:var(--ink-soft); line-height:2;">
+    <ul class="skills">
       <li>Network segmentation &amp; trust-zone design</li>
       <li>Defence in depth</li>
-      <li>Identity &amp; access management / zero-trust direction</li>
-      <li>Firewall, IDS/IPS and encryption selection</li>
+      <li>Identity &amp; access management / zero trust</li>
+      <li>Firewall, IDS/IPS &amp; encryption selection</li>
       <li>Secure remote access (VPN + MFA)</li>
-      <!-- Edit to match what you actually show. -->
+      <li>Security architecture reasoning</li>
     </ul>
   </div>
 </section>
@@ -367,17 +388,30 @@ The IT department traced the cause to inadequate network security. This case stu
 
 <footer>
   <div class="wrap">
-    <div class="note">
-      <strong>Note.</strong> This is an analytical case study based on a fictional company
-      (SomeTelco Pty Ltd). No real client or organisational data is used. It demonstrates
-      security design reasoning applied to a realistic breach scenario.
-    </div>
-    <p style="margin-top:28px; font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--ink-faint);">
-      Rudi · <a href="https://github.com/rudilabs">github.com/rudilabs</a>
-      <!-- Add your name / contact / LinkedIn as you like. -->
-    </p>
+    <p class="byline">Richard Berry · <a href="https://github.com/rudilabs">github.com/rudilabs</a></p>
   </div>
 </footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    try { var s = localStorage.getItem('theme'); if (s) root.setAttribute('data-theme', s); } catch (e) {}
+    var btn = document.getElementById('themeToggle');
+    function current() {
+      var set = root.getAttribute('data-theme');
+      if (set) return set;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    function label() { btn.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
+    label();
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  })();
+</script>
 
 </body>
 </html>
