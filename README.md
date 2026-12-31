@@ -1,38 +1,33 @@
-# Network-Security-Case-Study
-Network security case study analysing a breach scenario and the recommended secure architecture.
 # Network Security Case Study — SomeTelco
 
-> A breach scenario analysis and recommended secure network architecture.
-> Demonstrates: network segmentation, defence in depth, IAM/zero-trust, secure architecture design.
+A breach scenario analysis and secure network redesign for a fictional telecommunications company. It shows how network segmentation and defence in depth contain an attack that a flat network let run wide open.
 
-**Target role:** [e.g. Junior Security Analyst / SOC Analyst — your call]
+**Live case study → https://rudilabs.github.io/Network-Security-Case-Study/**
 
-## Overview
-[2–3 sentences in your own words: what SomeTelco is, what the breach was,
-and what this case study sets out to do. You already wrote this in your A1 intro —
-lift your own words.]
+**Target role:** IT Support / Systems Administration, moving into Cyber Security (SOC / Security Analyst)
 
-## The Problem
-[The flat-network root cause, in your words. This is your "Challenge" section.]
+---
 
-## Approach
-[Brief: the four areas you analysed — protocols/devices, principles/tools,
-IAM, secure architecture. A few lines, not the whole essay.]
+## What this is
 
-## Key Design Decisions
-[3–5 bullets of your actual reasoning — e.g. why segmentation contains blast radius,
-why MFA was the highest-impact control. This is the part that shows you can *think*,
-so it's the most important section.]
+SomeTelco suffered a ransomware incident: an attacker reached sensitive servers because the network was flat, with no internal boundaries. This case study redesigns the network around trust zones, firewall boundaries and least-privilege access, so a single intrusion is contained instead of total.
 
-## Architecture Diagram
-[We'll add the topology diagram here next — leave a placeholder line for now.]
+## What it demonstrates
 
-## Skills Demonstrated
-- Network segmentation & zone design
-- Defence in depth
-- Identity & access management / zero trust
-- [add others as you see fit]
+- Network segmentation and trust-zone design
+- Defence in depth (layered firewalls, IDS/IPS, encryption)
+- Identity and access management / zero-trust direction
+- Secure remote access (VPN + MFA)
+- Security architecture reasoning, documented for a non-expert reader
+
+## Architecture
+
+Five trust zones, from untrusted (internet) to restricted (customer data), each separated by a deny-by-default firewall. The live page has the full walk-through and an interactive topology diagram that switches between light and dark.
 
 ## Note
-This is an analytical case study based on a fictional company (SomeTelco).
-No real client data is used.
+
+Analytical case study based on a fictional company. No real client or organisational data is used.
+
+---
+
+**Richard Berry** · [github.com/rudilabs](https://github.com/rudilabs)
