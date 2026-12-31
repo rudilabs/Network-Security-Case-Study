@@ -123,6 +123,13 @@
   .d-il   { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: var(--dg-text2); }
   .d-cap  { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; fill: var(--dg-text2); }
   .cap { color: var(--text-3); font-size: 14px; margin-top: 14px; }
+  .diagram-wrap { cursor: zoom-in; }
+  .zoom-hint { display: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-3); margin: 10px 0 0; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: none; overflow: auto; -webkit-overflow-scrolling: touch; padding: 16px; }
+  .lightbox.open { display: block; }
+  .lightbox svg { width: max(100%, 700px); height: auto; display: block; margin: 48px auto; }
+  .lightbox-close { position: fixed; top: 14px; right: 14px; z-index: 51; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  @media (max-width: 680px) { .zoom-hint { display: block; } }
 
   .skills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
   .skills li { color: var(--text-2); font-size: 15px; padding-left: 20px; position: relative; }
@@ -259,7 +266,7 @@
       <div class="zone z5"><span class="zname">MANAGEMENT</span><span class="zdesc">Device administration only. Kept apart from user traffic.</span></div>
     </div>
 
-    <div class="diagram-wrap">
+    <div class="diagram-wrap" id="diagram" role="button" tabindex="0" aria-label="Enlarge the network diagram">
       <svg viewBox="0 0 900 1090" role="img" aria-label="SomeTelco segmented network topology: internet, edge router, perimeter firewall, DMZ servers, internal firewall, core switch, internal VLANs, management, server-zone firewall and restricted servers, with remote VPN access">
         <defs>
           <marker id="lk" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
@@ -412,6 +419,7 @@
       </svg>
     </div>
     <p class="cap">Every boundary runs deny-by-default. Only the traffic you permit passes between zones.</p>
+    <p class="zoom-hint">Tap the diagram to enlarge.</p>
   </div>
 </section>
 
@@ -439,6 +447,10 @@
 
 </main>
 
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged diagram">Close ✕</button>
+</div>
+
 <footer>
   <div class="wrap">
     <p class="byline">Richard Berry · <a href="https://github.com/rudilabs">github.com/rudilabs</a></p>
@@ -463,6 +475,35 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
     });
+  })();
+
+  (function () {
+    var dz = document.getElementById('diagram'),
+        lb = document.getElementById('lightbox'),
+        cl = document.getElementById('lightboxClose');
+    if (!dz || !lb) return;
+    function open() {
+      var svg = dz.querySelector('svg');
+      if (!svg) return;
+      var old = lb.querySelector('svg');
+      if (old) old.remove();
+      lb.appendChild(svg.cloneNode(true));
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function close() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    dz.addEventListener('click', open);
+    dz.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+    cl.addEventListener('click', close);
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   })();
 </script>
 
