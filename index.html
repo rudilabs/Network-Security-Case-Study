@@ -6,9 +6,8 @@
 <title>Network Security Case Study — SomeTelco</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Light (default) ---------- */
   :root {
     --bg:#F7F9FC; --card:#FFFFFF; --card-2:#F1F4F9; --line:#DCE3EC; --line-soft:#E6EBF2;
     --text:#111824; --text-2:#48576A; --text-3:#7C8A9C; --primary:#1E6FA8;
@@ -17,18 +16,17 @@
     --z-untrust:#C53B2E; --z-dmz:#B07515; --z-internal:#1E6FA8; --z-restrict:#1E8B5E; --z-mgmt:#6A58B0;
     --t-untrust:#FBEEEC; --t-dmz:#FAF3E4; --t-internal:#ECF3F8; --t-restrict:#E8F5EE; --t-mgmt:#F0ECF8;
     --dg-bg:#FBFCFE; --dg-chip:#FFFFFF; --dg-chip-bd:#E1E8F0; --dg-text:#111824; --dg-text2:#48576A;
-    --dg-rule:#7C8A9C; --dg-divbg:#EFF3F8; --dg-divbd:#DCE3EC; --dg-fw:#1E6FA8;
+    --dg-rule:#7C8A9C; --dg-link:#AAB5C4;
   }
-  /* ---------- Dark ---------- */
   :root[data-theme="dark"] {
     --bg:#0B0F17; --card:#131A26; --card-2:#10161F; --line:#222C3B; --line-soft:#1A2230;
     --text:#E6EDF5; --text-2:#9BA8BC; --text-3:#5E6E85; --primary:#6FB8E5;
     --glow1: rgba(111,184,229,0.10); --glow2: rgba(95,211,160,0.06);
     --hero-h:#F4F8FC;
     --z-untrust:#FF7A6E; --z-dmz:#F3B45F; --z-internal:#6FB8E5; --z-restrict:#5FD3A0; --z-mgmt:#B29CEC;
-    --t-untrust:#1A1210; --t-dmz:#1A1710; --t-internal:#0F151E; --t-restrict:#0E1A14; --t-mgmt:#15121E;
-    --dg-bg:#0A0E16; --dg-chip:#11161F; --dg-chip-bd:#22303F; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
-    --dg-rule:#5E6E85; --dg-divbg:#141C28; --dg-divbd:#243247; --dg-fw:#7FD4F2;
+    --t-untrust:#1C1411; --t-dmz:#1C1810; --t-internal:#101820; --t-restrict:#101D17; --t-mgmt:#171320;
+    --dg-bg:#0A0E16; --dg-chip:#121925; --dg-chip-bd:#243247; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
+    --dg-rule:#6B7A90; --dg-link:#44536A;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -37,9 +35,9 @@
       --glow1: rgba(111,184,229,0.10); --glow2: rgba(95,211,160,0.06);
       --hero-h:#F4F8FC;
       --z-untrust:#FF7A6E; --z-dmz:#F3B45F; --z-internal:#6FB8E5; --z-restrict:#5FD3A0; --z-mgmt:#B29CEC;
-      --t-untrust:#1A1210; --t-dmz:#1A1710; --t-internal:#0F151E; --t-restrict:#0E1A14; --t-mgmt:#15121E;
-      --dg-bg:#0A0E16; --dg-chip:#11161F; --dg-chip-bd:#22303F; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
-      --dg-rule:#5E6E85; --dg-divbg:#141C28; --dg-divbd:#243247; --dg-fw:#7FD4F2;
+      --t-untrust:#1C1411; --t-dmz:#1C1810; --t-internal:#101820; --t-restrict:#101D17; --t-mgmt:#171320;
+      --dg-bg:#0A0E16; --dg-chip:#121925; --dg-chip-bd:#243247; --dg-text:#E6EDF5; --dg-text2:#9BA8BC;
+      --dg-rule:#6B7A90; --dg-link:#44536A;
     }
   }
 
@@ -119,13 +117,11 @@
 
   .diagram-wrap { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--dg-bg); }
   .diagram-wrap svg { display: block; width: 100%; height: auto; }
-  .d-zn { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; letter-spacing: .03em; }
-  .d-ds { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text2); }
-  .d-ct { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text); }
-  .d-fw { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; fill: var(--dg-fw); }
-  .d-rl { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: var(--dg-rule); }
-  .d-sd { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--dg-text2); }
-  .d-sl { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; }
+  .d-node { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; fill: var(--dg-text); }
+  .d-sub  { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: var(--dg-rule); }
+  .d-zone { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; }
+  .d-il   { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; fill: var(--dg-text2); }
+  .d-cap  { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; fill: var(--dg-text2); }
   .cap { color: var(--text-3); font-size: 14px; margin-top: 14px; }
 
   .skills { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
@@ -264,98 +260,155 @@
     </div>
 
     <div class="diagram-wrap">
-      <svg viewBox="0 0 900 724" role="img" aria-label="SomeTelco segmented network: internet, DMZ, internal with VLANs, restricted servers, with management and remote access, separated by deny-by-default firewalls">
+      <svg viewBox="0 0 900 1090" role="img" aria-label="SomeTelco segmented network topology: internet, edge router, perimeter firewall, DMZ servers, internal firewall, core switch, internal VLANs, management, server-zone firewall and restricted servers, with remote VPN access">
         <defs>
-          <marker id="af" markerWidth="8" markerHeight="8" refX="5.5" refY="3" orient="auto" markerUnits="strokeWidth">
-            <path d="M0,0 L6,3 L0,6 Z" fill="#7A8699"/>
+          <marker id="lk" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L6,3 L0,6 Z" fill="var(--dg-link)"/>
           </marker>
+          <symbol id="ic-cloud" viewBox="0 0 48 48">
+            <path d="M15 35 a8.5 8.5 0 0 1 .6 -16.6 a10.5 10.5 0 0 1 19.6 -1.4 a7.8 7.8 0 0 1 1.3 18 z" fill="#8CC7EF" stroke="#5AA6DC" stroke-width="1.6" stroke-linejoin="round"/>
+          </symbol>
+          <symbol id="ic-router" viewBox="0 0 48 48">
+            <ellipse cx="24" cy="31" rx="17" ry="5.5" fill="#7E8795"/>
+            <rect x="7" y="23" width="34" height="9" fill="#8F97A4"/>
+            <ellipse cx="24" cy="23" rx="17" ry="5.5" fill="#AEB6C2"/>
+            <g stroke="#F4C020" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16 H13"/><path d="M16 13 l-3.2 3 l3.2 3"/>
+              <path d="M26 20 h9"/><path d="M32 17 l3.2 3 l-3.2 3"/>
+            </g>
+          </symbol>
+          <symbol id="ic-fw" viewBox="0 0 48 48">
+            <rect x="8" y="13" width="32" height="23" rx="2" fill="#D6453A"/>
+            <g stroke="#F4E7E4" stroke-width="1.8" stroke-linecap="round">
+              <line x1="8" y1="20.5" x2="40" y2="20.5"/><line x1="8" y1="28.5" x2="40" y2="28.5"/>
+              <line x1="24" y1="13" x2="24" y2="20.5"/>
+              <line x1="16" y1="20.5" x2="16" y2="28.5"/><line x1="32" y1="20.5" x2="32" y2="28.5"/>
+              <line x1="24" y1="28.5" x2="24" y2="36"/>
+            </g>
+          </symbol>
+          <symbol id="ic-switch" viewBox="0 0 48 48">
+            <rect x="7" y="17" width="34" height="18" rx="3" fill="#39465A"/>
+            <rect x="7" y="17" width="34" height="6.5" rx="3" fill="#4C5B72"/>
+            <g stroke="#F4C020" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 25 h8"/><path d="M19 22 l3 3 l-3 3"/>
+              <path d="M34 30 h-8"/><path d="M29 27 l-3 3 l3 3"/>
+            </g>
+          </symbol>
+          <symbol id="ic-server" viewBox="0 0 48 48">
+            <g fill="#E9EDF2" stroke="#BFC8D4" stroke-width="1.4">
+              <rect x="13" y="10" width="22" height="9" rx="1.5"/>
+              <rect x="13" y="21" width="22" height="9" rx="1.5"/>
+              <rect x="13" y="32" width="22" height="9" rx="1.5"/>
+            </g>
+            <g fill="#3FBE86"><circle cx="18" cy="14.5" r="1.4"/><circle cx="18" cy="25.5" r="1.4"/><circle cx="18" cy="36.5" r="1.4"/></g>
+            <g stroke="#BFC8D4" stroke-width="1.2"><line x1="24" y1="14.5" x2="31" y2="14.5"/><line x1="24" y1="25.5" x2="31" y2="25.5"/><line x1="24" y1="36.5" x2="31" y2="36.5"/></g>
+          </symbol>
+          <symbol id="ic-db" viewBox="0 0 48 48">
+            <path d="M12 13 v22 a12 5 0 0 0 24 0 v-22 z" fill="#CFEADD"/>
+            <ellipse cx="24" cy="13" rx="12" ry="5" fill="#93D6B7" stroke="#2E9E6E" stroke-width="1.4"/>
+            <path d="M12 13 v22 a12 5 0 0 0 24 0 v-22" fill="none" stroke="#2E9E6E" stroke-width="1.4"/>
+            <path d="M12 24 a12 5 0 0 0 24 0" fill="none" stroke="#2E9E6E" stroke-width="1.4"/>
+          </symbol>
+          <symbol id="ic-pc" viewBox="0 0 48 48">
+            <rect x="8" y="11" width="32" height="22" rx="2" fill="#CBD3DD"/>
+            <rect x="10.5" y="13.5" width="27" height="17" rx="1" fill="#86C7F0"/>
+            <rect x="21" y="33" width="6" height="4" fill="#CBD3DD"/>
+            <rect x="15" y="37" width="18" height="2.6" rx="1.3" fill="#B4BDC8"/>
+          </symbol>
+          <symbol id="ic-phone" viewBox="0 0 48 48">
+            <rect x="10" y="24" width="28" height="13" rx="2" fill="#6B7685"/>
+            <rect x="13" y="15" width="22" height="8" rx="3" fill="#565F6D"/>
+            <g fill="#C7CDD6"><circle cx="18" cy="30.5" r="1.3"/><circle cx="24" cy="30.5" r="1.3"/><circle cx="30" cy="30.5" r="1.3"/></g>
+          </symbol>
+          <symbol id="ic-laptop" viewBox="0 0 48 48">
+            <rect x="13" y="13" width="22" height="15" rx="1.5" fill="#CBD3DD"/>
+            <rect x="15" y="15" width="18" height="11" fill="#86C7F0"/>
+            <path d="M9 33 h30 l-2.5 -5 h-25 z" fill="#B4BDC8"/>
+          </symbol>
+          <symbol id="ic-lock" viewBox="0 0 48 48">
+            <path d="M17.5 22 v-4 a6.5 6.5 0 0 1 13 0 v4" fill="none" stroke="#8A94A0" stroke-width="3"/>
+            <rect x="13" y="21" width="22" height="15" rx="2.5" fill="#F4C020"/>
+            <circle cx="24" cy="28" r="2.2" fill="#8A6A10"/>
+          </symbol>
         </defs>
 
-        <!-- INTERNET -->
-        <rect x="36" y="32" width="828" height="56" rx="11" fill="var(--t-untrust)" stroke="var(--z-untrust)" stroke-width="1.5"/>
-        <rect x="36" y="32" width="5" height="56" rx="2.5" fill="var(--z-untrust)"/>
-        <text x="60" y="65" class="d-zn" fill="var(--z-untrust)">INTERNET</text>
-        <text x="186" y="65" class="d-ds">Untrusted. All inbound traffic treated as suspicious.</text>
+        <g stroke="var(--dg-link)" stroke-width="1.8" fill="none">
+          <line x1="450" y1="88" x2="450" y2="126" marker-end="url(#lk)"/>
+          <line x1="450" y1="178" x2="450" y2="216" marker-end="url(#lk)"/>
+          <line x1="450" y1="268" x2="450" y2="300" marker-end="url(#lk)"/>
+          <line x1="450" y1="424" x2="450" y2="458" marker-end="url(#lk)"/>
+          <line x1="450" y1="510" x2="450" y2="538" marker-end="url(#lk)"/>
+          <line x1="450" y1="588" x2="450" y2="618" marker-end="url(#lk)"/>
+          <line x1="450" y1="772" x2="450" y2="798" marker-end="url(#lk)"/>
+          <line x1="450" y1="848" x2="450" y2="878" marker-end="url(#lk)"/>
+          <path d="M473 582 H782 V618" stroke-dasharray="6 5" marker-end="url(#lk)"/>
+          <line x1="232" y1="352" x2="422" y2="250" stroke-dasharray="6 5" marker-end="url(#lk)"/>
+        </g>
 
-        <line x1="450" y1="88" x2="450" y2="93" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
-        <rect x="170" y="94" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
-        <text x="450" y="113" text-anchor="middle"><tspan class="d-fw">PERIMETER FIREWALL</tspan><tspan class="d-rl">   ·   deny by default, permit HTTPS to web server</tspan></text>
-        <line x1="450" y1="124" x2="450" y2="129" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <use href="#ic-cloud" x="427" y="39" width="46" height="46"/>
+        <text x="486" y="58" class="d-zone" fill="var(--z-untrust)">INTERNET</text>
+        <text x="486" y="74" class="d-sub">untrusted</text>
 
-        <!-- DMZ -->
-        <rect x="36" y="130" width="828" height="92" rx="11" fill="var(--t-dmz)" stroke="var(--z-dmz)" stroke-width="1.5"/>
-        <rect x="36" y="130" width="5" height="92" rx="2.5" fill="var(--z-dmz)"/>
-        <text x="60" y="158" class="d-zn" fill="var(--z-dmz)">DMZ</text>
-        <text x="110" y="158" class="d-ds">Public-facing services only. A compromise stays contained here.</text>
-        <rect x="60" y="178" width="150" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="135" y="198" text-anchor="middle" class="d-ct">Web server</text>
-        <rect x="224" y="178" width="170" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="309" y="198" text-anchor="middle" class="d-ct">Email gateway</text>
-        <rect x="410" y="178" width="120" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="470" y="198" text-anchor="middle" class="d-ct">DNS</text>
+        <use href="#ic-router" x="427" y="129" width="46" height="46"/>
+        <text x="486" y="156" class="d-node">Edge router</text>
 
-        <line x1="450" y1="222" x2="450" y2="227" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
-        <rect x="170" y="228" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
-        <text x="450" y="247" text-anchor="middle"><tspan class="d-fw">INTERNAL FIREWALL</tspan><tspan class="d-rl">   ·   deny all but specific application traffic</tspan></text>
-        <line x1="450" y1="258" x2="450" y2="263" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <use href="#ic-fw" x="427" y="219" width="46" height="46"/>
+        <text x="486" y="238" class="d-node">Perimeter firewall</text>
+        <text x="486" y="254" class="d-sub">deny by default · permit HTTPS</text>
 
-        <!-- INTERNAL -->
-        <rect x="36" y="264" width="828" height="96" rx="11" fill="var(--t-internal)" stroke="var(--z-internal)" stroke-width="1.5"/>
-        <rect x="36" y="264" width="5" height="96" rx="2.5" fill="var(--z-internal)"/>
-        <text x="60" y="292" class="d-zn" fill="var(--z-internal)">INTERNAL CORPORATE</text>
-        <text x="258" y="292" class="d-ds">Reaches out, not in. VLANs routed through the firewall.</text>
-        <rect x="60" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="152" y="333" text-anchor="middle" class="d-ct">VLAN: Staff PCs</text>
-        <rect x="260" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="352" y="333" text-anchor="middle" class="d-ct">VLAN: VoIP</text>
-        <rect x="460" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="552" y="333" text-anchor="middle" class="d-ct">VLAN: HR</text>
-        <rect x="660" y="312" width="184" height="34" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="752" y="333" text-anchor="middle" class="d-ct">VLAN: Customer</text>
+        <rect x="250" y="300" width="400" height="124" rx="12" fill="var(--t-dmz)" stroke="var(--z-dmz)" stroke-width="1.6" stroke-dasharray="7 5"/>
+        <text x="270" y="324" class="d-zone" fill="var(--z-dmz)">DMZ</text>
+        <use href="#ic-server" x="310" y="338" width="40" height="40"/>
+        <text x="330" y="392" text-anchor="middle" class="d-il">Web</text>
+        <use href="#ic-server" x="430" y="338" width="40" height="40"/>
+        <text x="450" y="392" text-anchor="middle" class="d-il">Email</text>
+        <use href="#ic-server" x="550" y="338" width="40" height="40"/>
+        <text x="570" y="392" text-anchor="middle" class="d-il">DNS</text>
 
-        <line x1="450" y1="360" x2="450" y2="365" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
-        <rect x="170" y="366" width="560" height="30" rx="15" fill="var(--dg-divbg)" stroke="var(--dg-divbd)"/>
-        <text x="450" y="385" text-anchor="middle"><tspan class="d-fw">SERVER-ZONE FIREWALL</tspan><tspan class="d-rl">   ·   only the authenticated app reaches its database</tspan></text>
-        <line x1="450" y1="396" x2="450" y2="401" stroke="#7A8699" stroke-width="1.4" marker-end="url(#af)"/>
+        <use href="#ic-fw" x="427" y="461" width="46" height="46"/>
+        <text x="486" y="480" class="d-node">Internal firewall</text>
+        <text x="486" y="496" class="d-sub">deny all but specific app traffic</text>
 
-        <!-- RESTRICTED -->
-        <rect x="36" y="402" width="828" height="92" rx="11" fill="var(--t-restrict)" stroke="var(--z-restrict)" stroke-width="1.5"/>
-        <rect x="36" y="402" width="5" height="92" rx="2.5" fill="var(--z-restrict)"/>
-        <text x="60" y="430" class="d-zn" fill="var(--z-restrict)">RESTRICTED SERVER ZONE</text>
-        <text x="300" y="430" class="d-ds">The targeted zone, kept isolated.</text>
-        <rect x="60" y="450" width="180" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="150" y="470" text-anchor="middle" class="d-ct">File servers</text>
-        <rect x="258" y="450" width="160" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="338" y="470" text-anchor="middle" class="d-ct">Databases</text>
-        <rect x="436" y="450" width="220" height="32" rx="7" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="546" y="470" text-anchor="middle" class="d-ct">Customer records</text>
+        <use href="#ic-switch" x="427" y="539" width="46" height="46"/>
+        <text x="486" y="566" class="d-node">Core switch</text>
 
-        <!-- supporting zones -->
-        <rect x="36" y="520" width="400" height="84" rx="11" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="56" y="548" class="d-sl" fill="var(--z-internal)">REMOTE ACCESS</text>
-        <text x="56" y="570" class="d-sd">SSL VPN for remote workers, IPSec</text>
-        <text x="56" y="586" class="d-sd">between branch and HQ. VPN + MFA.</text>
+        <rect x="70" y="618" width="580" height="154" rx="12" fill="var(--t-internal)" stroke="var(--z-internal)" stroke-width="1.6" stroke-dasharray="7 5"/>
+        <text x="90" y="642" class="d-zone" fill="var(--z-internal)">INTERNAL · VLANs</text>
+        <use href="#ic-pc"     x="124" y="662" width="42" height="42"/>
+        <text x="145" y="730" text-anchor="middle" class="d-il">Staff PCs</text>
+        <use href="#ic-phone"  x="266" y="662" width="42" height="42"/>
+        <text x="287" y="730" text-anchor="middle" class="d-il">VoIP</text>
+        <use href="#ic-pc"     x="408" y="662" width="42" height="42"/>
+        <text x="429" y="730" text-anchor="middle" class="d-il">HR</text>
+        <use href="#ic-pc"     x="548" y="662" width="42" height="42"/>
+        <text x="569" y="730" text-anchor="middle" class="d-il">Customer-facing</text>
 
-        <rect x="464" y="520" width="400" height="84" rx="11" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)"/>
-        <text x="484" y="548" class="d-sl" fill="var(--z-mgmt)">MANAGEMENT</text>
-        <text x="484" y="570" class="d-sd">Admin for firewalls, switches and</text>
-        <text x="484" y="586" class="d-sd">routers. Fully isolated from users.</text>
+        <rect x="690" y="618" width="180" height="124" rx="12" fill="var(--t-mgmt)" stroke="var(--z-mgmt)" stroke-width="1.6" stroke-dasharray="7 5"/>
+        <text x="708" y="642" class="d-zone" fill="var(--z-mgmt)">MANAGEMENT</text>
+        <use href="#ic-pc" x="759" y="662" width="42" height="42"/>
+        <text x="780" y="726" text-anchor="middle" class="d-il">Isolated admin</text>
 
-        <!-- caption -->
-        <text x="450" y="640" text-anchor="middle" class="d-sd">Every boundary runs deny-by-default. Only permitted traffic passes between zones.</text>
+        <use href="#ic-fw" x="427" y="799" width="46" height="46"/>
+        <text x="486" y="818" class="d-node">Server-zone firewall</text>
+        <text x="486" y="834" class="d-sub">only the authenticated app</text>
 
-        <!-- legend -->
-        <text x="36" y="690" class="d-sl" fill="var(--dg-text)">TRUST LEVEL</text>
-        <rect x="150" y="679" width="14" height="14" rx="3" fill="var(--t-untrust)" stroke="var(--z-untrust)"/>
-        <text x="172" y="691" class="d-sd">Untrusted</text>
-        <rect x="262" y="679" width="14" height="14" rx="3" fill="var(--t-dmz)" stroke="var(--z-dmz)"/>
-        <text x="284" y="691" class="d-sd">DMZ</text>
-        <rect x="342" y="679" width="14" height="14" rx="3" fill="var(--t-internal)" stroke="var(--z-internal)"/>
-        <text x="364" y="691" class="d-sd">Internal</text>
-        <rect x="454" y="679" width="14" height="14" rx="3" fill="var(--t-restrict)" stroke="var(--z-restrict)"/>
-        <text x="476" y="691" class="d-sd">Restricted</text>
-        <rect x="582" y="679" width="14" height="14" rx="3" fill="var(--t-mgmt)" stroke="var(--z-mgmt)"/>
-        <text x="604" y="691" class="d-sd">Management</text>
+        <rect x="250" y="878" width="400" height="152" rx="12" fill="var(--t-restrict)" stroke="var(--z-restrict)" stroke-width="1.6" stroke-dasharray="7 5"/>
+        <text x="270" y="902" class="d-zone" fill="var(--z-restrict)">RESTRICTED SERVER ZONE</text>
+        <use href="#ic-server" x="310" y="918" width="42" height="42"/>
+        <text x="331" y="992" text-anchor="middle" class="d-il">File servers</text>
+        <use href="#ic-db"     x="430" y="918" width="42" height="42"/>
+        <text x="451" y="992" text-anchor="middle" class="d-il">Databases</text>
+        <use href="#ic-server" x="550" y="918" width="42" height="42"/>
+        <text x="571" y="992" text-anchor="middle" class="d-il">Records</text>
+
+        <rect x="30" y="300" width="202" height="110" rx="12" fill="var(--dg-chip)" stroke="var(--dg-chip-bd)" stroke-width="1.6"/>
+        <text x="48" y="324" class="d-zone" fill="var(--z-internal)">REMOTE ACCESS</text>
+        <use href="#ic-laptop" x="46" y="338" width="36" height="36"/>
+        <use href="#ic-lock"   x="88" y="340" width="32" height="32"/>
+        <text x="130" y="356" class="d-il">SSL / IPSec</text>
+        <text x="130" y="372" class="d-il">VPN + MFA</text>
+
+        <text x="450" y="1062" text-anchor="middle" class="d-cap">Every boundary runs deny-by-default. A breach stays in one zone.</text>
       </svg>
     </div>
     <p class="cap">Every boundary runs deny-by-default. Only the traffic you permit passes between zones.</p>
